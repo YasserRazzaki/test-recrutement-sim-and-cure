@@ -13,6 +13,17 @@ export class UserDetailComponent {
   @Input() user: UserItem | null = null;
 
   get userEntries(): [string, unknown][] {
-    return this.user ? Object.entries(this.user) : [];
+    if (!this.user) {
+      return [];
+    }
+
+    return Object.entries(this.user).map(([key, value]): [string, unknown] => {
+      if (key === 'address' && this.user?.address) {
+        const address = this.user.address;
+        return [key, [address.street, address.city, address.country].filter(Boolean).join(', ')];
+      }
+
+      return [key, value];
+    });
   }
 }

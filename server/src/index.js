@@ -1,14 +1,21 @@
 const express = require('express');
 const cors = require('cors');
+const db = require('./database');
+
 const app = express();
-const port = 3000;
+const PORT = 3000;
 
 app.use(cors());
+app.use(express.json());
 
 app.get('/', (req, res) => {
-  res.send('Hello World!');
+  res.json({ status: 'ok', usersEndpoint: '/api/users' });
 });
 
-app.listen(port, () => {
-  console.log(`[Index] App listening at http://localhost:${port}`);
+app.get('/api/users', (req, res) => {
+  res.json(db.users);
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
 });

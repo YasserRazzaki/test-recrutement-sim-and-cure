@@ -4,10 +4,19 @@ import { CommonModule } from '@angular/common';
 export interface UserItem {
   id: number | string;
   name?: string;
+  firstname?: string;
+  lastname?: string;
   firstName?: string;
   lastName?: string;
   email?: string;
-  [key: string]: unknown;
+  gender?: string;
+  address?: {
+    street?: string;
+    city?: string;
+    country?: string;
+  };
+  phone?: string;
+  cell?: string;
 }
 
 @Component({

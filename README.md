@@ -14,7 +14,18 @@ If you choose to send an archive, remember to delete the `node_modules` before c
 Finally, set the times it takes you to finish this test below &#8595;.
 
 Estimated time: ~1h\
-Time to complete: _<insert_yours_here>_
+
+## Time to complete
+
+1h 10min
+
+## Summary of implementation
+
+- **Backend (Express):** Added `GET /api/users` endpoint returning the users list from `Database` with CORS enabled.
+- **Frontend (Angular):**
+  - Created the navigation bar (`home` / `user` routes).
+  - Implemented `UserService` to fetch users from `http://localhost:3000/api/users`.
+  - Built `user-list` and `user-detail` components to display all users and show the selected user's full details on click.
 
 > A minimum of UI/UX design effort will be appreciated, but don't spend too much time on it.
 > You're allowed to use external libraries like [Angular Material](https://v16.material.angular.io/) if you're familiar with them.
