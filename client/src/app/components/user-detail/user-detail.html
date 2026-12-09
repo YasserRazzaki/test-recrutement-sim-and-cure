@@ -1,0 +1,8 @@
+<div class="user-detail" *ngIf="user">
+  <h3>User Information</h3>
+  <ul>
+    <li *ngFor="let entry of userEntries">
+      <strong>{{ entry[0] }}:</strong> {{ entry[1] }}
+    </li>
+  </ul>
+</div>
