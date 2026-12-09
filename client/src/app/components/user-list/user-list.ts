@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 export interface UserItem {
   id: number | string;
@@ -11,8 +12,10 @@ export interface UserItem {
 
 @Component({
   selector: 'app-user-list',
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './user-list.html',
-  styleUrls: ['./user-list.scss']
+  styleUrls: ['./user-list.scss'],
 })
 export class UserListComponent {
   @Input() users: UserItem[] = [];
